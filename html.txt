@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CSS Button Library – Premium UI Kit Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>CSS Button Library</h1>
+      <p>Premium UI kit showcasing responsive buttons with clean CSS, hover/active/focus states, and copy‑to‑clipboard snippets. Pure HTML/CSS/JS.</p>
+
+      <div class="filters">
+        <input id="search" type="text" placeholder="Search by style or color…" aria-label="Search buttons" />
+        <div class="filter-row">
+          <label class="select-label">
+            <span>Style</span>
+            <select id="styleFilter" aria-label="Filter by style">
+              <option value="all" selected>All styles</option>
+              <option value="solid">Solid</option>
+              <option value="outline">Outline</option>
+              <option value="link">Link / Text</option>
+              <option value="ghost">Ghost</option>
+              <option value="gradient">Gradient</option>
+              <option value="threeD">3D</option>
+              <option value="neon">Neon / Glow</option>
+              <option value="glass">Glassmorphism</option>
+              <option value="pill">Rounded / Pill</option>
+              <option value="icon">Icon</option>
+              <option value="animated">Animated Hover</option>
+              <option value="toggle">Checkbox Toggle</option>
+            </select>
+          </label>
+          <label class="select-label">
+            <span>Color</span>
+            <select id="colorFilter" aria-label="Filter by color">
+              <option value="all" selected>All colors</option>
+              <option value="primary">Primary Blue</option>
+              <option value="lightblue">Light Blue</option>
+              <option value="navy">Navy</option>
+              <option value="green">Green</option>
+              <option value="lime">Lime</option>
+              <option value="yellow">Yellow</option>
+              <option value="orange">Orange</option>
+              <option value="red">Red</option>
+              <option value="pink">Pink</option>
+              <option value="purple">Purple</option>
+              <option value="black">Black</option>
+              <option value="gray">Gray</option>
+              <option value="white">White</option>
+              <option value="teal">Teal</option>
+              <option value="gradientCombo">Gradient combos</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="catalog">
+      <div id="sections"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built with pure HTML/CSS/JS. No frameworks. Fully responsive and copy‑ready.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

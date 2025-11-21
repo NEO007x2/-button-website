@@ -1,0 +1,380 @@
+/* Styles and colors */
+const styles = [
+  { key: "solid", label: "Solid Buttons", desc: "High-contrast solid fills with subtle elevation." },
+  { key: "outline", label: "Outline Buttons", desc: "Borders with color, filled on hover." },
+  { key: "link", label: "Link / Text Buttons", desc: "Minimal text-style buttons for inline actions." },
+  { key: "ghost", label: "Ghost Buttons", desc: "Translucent and minimal." },
+  { key: "gradient", label: "Gradient Buttons", desc: "Multi-stop gradients with lift." },
+  { key: "threeD", label: "3D Buttons (raised)", desc: "Raised effect with press animation." },
+  { key: "neon", label: "Neon / Glow Buttons", desc: "Bold glow and text shadow." },
+  { key: "glass", label: "Glassmorphism Buttons", desc: "Tinted blur and glow." },
+  { key: "pill", label: "Rounded / Pill Buttons", desc: "Ultra rounded variants." },
+  { key: "icon", label: "Icon Buttons", desc: "Social icons with color variants." },
+  { key: "animated", label: "Animated Hover Buttons", desc: "Thicker underline sweep." },
+  { key: "toggle", label: "Checkbox Toggle Buttons", desc: "On/off switches styled as toggles." },
+];
+
+const colors = [
+  { key: "primary", label: "Primary Blue" },
+  { key: "green", label: "Green" },
+  { key: "red", label: "Red" },
+  { key: "orange", label: "Orange" },
+  { key: "purple", label: "Purple" },
+  { key: "pink", label: "Pink" },
+  { key: "teal", label: "Teal" },
+  { key: "gradientCombo", label: "Gradient combos" }, // only for gradient
+];
+
+/* Social icons */
+const socialPlatforms = [
+  {
+    key: "facebook",
+    label: "Facebook",
+    svg: `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9v-2.89h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.54c-1.52 0-1.99.94-1.99 1.9v2.28h3.39l-.54 2.89h-2.85v7.03C18.34 21.12 22 16.99 22 12z"/></svg>`
+  },
+  {
+    key: "x",
+    label: "X / Twitter",
+    svg: `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21l-7.06 8.078L22 22h-6.13l-4.84-6.22L5.6 22H3l7.54-8.635L2 2h6.2l4.46 5.73L18.244 2z"/></svg>`
+  },
+  {
+    key: "instagram",
+    label: "Instagram",
+    svg: `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm6.5-3.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg>`
+  },
+  {
+    key: "youtube",
+    label: "YouTube",
+    svg: `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 7.1a4.7 4.7 0 0 0-3.3-3.3C18.3 3.3 12 3.3 12 3.3s-6.3 0-8.2.5A4.7 4.7 0 0 0 .5 7.1 49.9 49.9 0 0 0 0 12a49.9 49.9 0 0 0 .5 4.9 4.7 4.7 0 0 0 3.3 3.3c1.9.5 8.2.5 8.2.5s6.3 0 8.2-.5a4.7 4.7 0 0 0 3.3-3.3c.5-1.9.5-4.9.5-4.9s0-3-.5-4.9zM9.6 15.3V8.7L15.8 12l-6.2 3.3z"/></svg>`
+  }
+];
+
+/* Mount sections */
+const mount = document.getElementById("sections");
+styles.forEach((style) => mount.appendChild(createSection(style)));
+
+function createSection(style) {
+  const section = document.createElement("section");
+  section.className = "section";
+  section.dataset.style = style.key;
+
+  const header = document.createElement("div");
+  header.className = "section-header";
+  header.innerHTML = `<h2>${style.label}</h2><p>${style.desc}</p>`;
+  section.appendChild(header);
+
+  const grid = document.createElement("div");
+  grid.className = "grid";
+  section.appendChild(grid);
+
+  const isIcon = style.key === "icon";
+
+  if (style.key === "toggle") {
+    colors.forEach((color) => {
+      const card = createCard(style.key, `${style.label} — ${color.label}`, color.key, "", false, true);
+      grid.appendChild(card);
+    });
+  } else if (isIcon) {
+    socialPlatforms.forEach((platform) => {
+      colors.forEach((color) => {
+        const card = createCard(style.key, `${platform.label} — ${color.label}`, color.key, platform.svg, true, false);
+        grid.appendChild(card);
+      });
+    });
+  } else {
+    colors.forEach((color) => {
+      if (color.key === "gradientCombo" && style.key !== "gradient") return;
+      const card = createCard(style.key, `${style.label} — ${color.label}`, color.key);
+      grid.appendChild(card);
+    });
+  }
+
+  return section;
+}
+
+function createCard(styleKey, labelText, colorKey, iconSvg = "", forceIcon = false, isToggle = false) {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.dataset.style = styleKey;
+  card.dataset.color = colorKey;
+
+  const cardBody = document.createElement("div");
+  cardBody.className = "card-body";
+
+  const label = document.createElement("div");
+  label.className = "label";
+  label.textContent = labelText;
+  cardBody.appendChild(label);
+
+  const preview = document.createElement("div");
+  if (isToggle) {
+    preview.innerHTML = buildTogglePreview(colorKey);
+  } else {
+    const classes = buildButtonClasses(styleKey, forceIcon);
+    preview.innerHTML = `<button class="btn ${classes}" data-color="${colorKey}" aria-label="${labelText}">${iconSvg}<span>Click me</span></button>`;
+  }
+  cardBody.appendChild(preview);
+
+  const codeBlock = document.createElement("div");
+  codeBlock.className = "code-block";
+  codeBlock.innerHTML = `<pre><code>// Click preview or "Copy Code" to get snippet</code></pre>`;
+
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+
+  const showBtn = document.createElement("button");
+  showBtn.className = "button-show";
+  showBtn.textContent = "Show Code";
+
+  const copyBtn = document.createElement("button");
+  copyBtn.className = "button-copy";
+  copyBtn.textContent = "Copy Code";
+
+  const makeSnippet = () => {
+    const snippet = generateSnippet(styleKey, colorKey, iconSvg);
+    codeBlock.innerHTML = `<pre><code>${escapeHtml(snippet)}</code></pre>`;
+    return snippet;
+  };
+
+  preview.addEventListener("click", async () => {
+    const snippet = makeSnippet();
+    try { await navigator.clipboard.writeText(snippet); toast("Copied from preview!"); }
+    catch { toast("Copy failed. Clipboard blocked."); }
+  });
+
+  showBtn.addEventListener("click", () => makeSnippet());
+  copyBtn.addEventListener("click", async () => {
+    const snippet = makeSnippet();
+    try { await navigator.clipboard.writeText(snippet); toast("Copied to clipboard!"); }
+    catch { toast("Copy failed. Clipboard blocked."); }
+  });
+
+  actions.appendChild(showBtn);
+  actions.appendChild(copyBtn);
+
+  card.appendChild(cardBody);
+  card.appendChild(actions);
+  card.appendChild(codeBlock);
+  return card;
+}
+
+/* Filters */
+const styleFilter = document.getElementById("styleFilter");
+const colorFilter = document.getElementById("colorFilter");
+const searchInput = document.getElementById("search");
+
+function applyFilters() {
+  const styleVal = styleFilter.value;
+  const colorVal = colorFilter.value;
+  const query = (searchInput.value || "").toLowerCase();
+
+  document.querySelectorAll(".section").forEach((sec) => {
+    const sectionStyleKey = sec.dataset.style;
+    const sectionHeaderText = sec.querySelector(".section-header").innerText.toLowerCase();
+
+    const styleMatch = styleVal === "all" || styleVal === sectionStyleKey;
+    const searchMatch = !query || sectionHeaderText.includes(query);
+
+    sec.style.display = styleMatch && searchMatch ? "" : "none";
+
+    if (styleMatch && searchMatch) {
+      sec.querySelectorAll(".card").forEach((card) => {
+        const cardColorKey = card.dataset.color;
+        const labelText = card.querySelector(".label").innerText.toLowerCase();
+        const colorMatch = colorVal === "all" || colorVal === cardColorKey;
+        const cardSearch = !query || labelText.includes(query);
+        card.style.display = colorMatch && cardSearch ? "" : "none";
+      });
+    }
+  });
+}
+
+styleFilter.addEventListener("change", applyFilters);
+colorFilter.addEventListener("change", applyFilters);
+searchInput.addEventListener("input", applyFilters);
+
+/* Classes */
+function buildButtonClasses(styleKey, forceIcon = false) {
+  const map = {
+    solid: "btn--solid",
+    outline: "btn--outline",
+    link: "btn--link",
+    ghost: "btn--ghost",
+    gradient: "btn--gradient",
+    threeD: "btn--threeD",
+    neon: "btn--neon",
+    glass: "btn--glass",
+    pill: "btn--solid btn--pill",
+    icon: "btn--solid btn--icon",
+    animated: "btn--solid btn--animated",
+  };
+  const base = map[styleKey] || "btn--solid";
+  return forceIcon ? `${base} btn--icon` : base;
+}
+
+function buildTogglePreview(colorKey) {
+  return `
+<label class="toggle" data-color="${colorKey}">
+  <input type="checkbox" />
+  <span class="track"></span>
+  <span class="thumb"></span>
+</label>`.trim();
+}
+
+/* Snippet generator */
+function generateSnippet(styleKey, colorKey, iconSvg = "") {
+  const isToggle = styleKey === "toggle";
+  const html = isToggle
+    ? buildTogglePreview(colorKey)
+    : `<button class="btn ${buildButtonClasses(styleKey)}" data-color="${colorKey}">${iconSvg}<span>Click me</span></button>`;
+
+  const css = isToggle
+    ? minimalToggleCSS(colorKey)
+    : minimalButtonCSS(styleKey, colorKey, !!iconSvg);
+
+  return `<!-- HTML -->
+${html}
+
+<!-- CSS -->
+${css}`;
+}
+
+/* Minimal CSS blocks for snippets */
+function minimalButtonCSS(styleKey, colorKey, hasIcon = false) {
+  const colorVars = colorVariables(colorKey);
+  const base = `
+/* Base button */
+.btn{
+  all:unset;display:inline-flex;align-items:center;justify-content:center;gap:${hasIcon? "8px":"0"};
+  padding:12px 18px;border-radius:10px;cursor:pointer;position:relative;
+  transition:transform .28s ease, box-shadow .28s ease, background .28s ease, border-color .28s ease, color .28s ease;
+  will-change:transform, box-shadow;
+}
+.btn:focus-visible{box-shadow:0 0 0 3px rgba(74,144,226,0.35)}
+
+/* color vars */
+.btn[data-color="${colorKey}"]{${colorVars}}`;
+
+  const blocks = {
+    solid: `
+/* solid */
+.btn--solid{background:var(--c-500);color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.btn--solid:hover{background:var(--c-600);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}`,
+    outline: `
+/* outline */
+.btn--outline{background:transparent;color:var(--c-500);border:2px solid var(--c-500)}
+.btn--outline:hover{background:var(--c-500);color:#fff;transform:scale(1.05)}`,
+    link: `
+/* link */
+.btn--link{padding:0 4px;color:var(--c-500);background:transparent}
+.btn--link:hover{text-decoration:underline;color:var(--c-600)}`,
+    ghost: `
+/* ghost */
+.btn--ghost{background:rgba(255,255,255,.06);border:1px solid var(--c-500);color:var(--c-500);backdrop-filter:blur(3px)}
+.btn--ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}`,
+    gradient: `
+/* gradient */
+.btn--gradient{background:linear-gradient(135deg,var(--c-500) 0%,var(--c-600) 50%,var(--c-500) 100%);color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.btn--gradient:hover{opacity:.95;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}`,
+    threeD: `
+/* 3d */
+.btn--threeD{background:var(--c-500);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.4)}
+.btn--threeD:hover{transform:translateY(-2px);box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.btn--threeD:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.5)}`,
+    neon: `
+/* neon */
+.btn--neon{background:#0b1220;color:var(--c-500);border:2px solid var(--c-500);text-shadow:0 0 8px var(--c-500);box-shadow:0 0 12px var(--c-500)}
+.btn--neon:hover{box-shadow:0 0 20px var(--c-500),0 0 6px var(--c-500);transform:translateY(-2px)}`,
+    glass: `
+/* glass */
+.btn--glass{color:var(--c-500);background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08));border:1px solid var(--c-500);backdrop-filter:blur(10px)}
+.btn--glass:hover{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.14));transform:translateY(-2px);box-shadow:0 0 14px var(--c-500)}`,
+    pill: `
+/* pill + solid base */
+.btn--solid{background:var(--c-500);color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.btn--solid:hover{background:var(--c-600);transform:translateY(-2px)}
+.btn--pill{border-radius:999px}`,
+    icon: `
+/* icon + solid base */
+.btn--solid{background:var(--c-500);color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.btn--solid:hover{background:var(--c-600);transform:translateY(-2px)}
+.btn--icon .icon{width:20px;height:20px}`,
+    animated: `
+/* animated underline */
+.btn--solid{background:var(--c-500);color:#fff;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.btn--animated::after{content:"";position:absolute;left:-100%;bottom:0;height:6px;width:100%;background:#fff;transition:left .28s ease}
+.btn--animated:hover::after{left:0}`,
+  };
+
+  return base + (blocks[styleKey] || blocks.solid);
+}
+
+function minimalToggleCSS(colorKey) {
+  const colorVars = colorVariables(colorKey);
+  return `
+/* toggle */
+.toggle{--w:56px;--h:30px;width:var(--w);height:var(--h);position:relative;display:inline-block}
+.toggle input{opacity:0;width:0;height:0}
+.toggle[data-color="${colorKey}"]{${colorVars}}
+.toggle .track{position:absolute;inset:0;border-radius:var(--h);background:#162033;border:1px solid #233044;box-shadow:inset 0 2px 6px rgba(255,255,255,.2)}
+.toggle .thumb{position:absolute;left:3px;top:3px;width:calc(var(--h) - 6px);height:calc(var(--h) - 6px);border-radius:50%;background:linear-gradient(180deg,#ffffff,#dbe2ea);box-shadow:0 6px 16px rgba(0,0,0,.25);transition:transform .25s ease, background .25s ease}
+.toggle[data-color="${colorKey}"] input:checked ~ .track{background:var(--c-500);border-color:var(--c-600)}
+.toggle[data-color="${colorKey}"] input:checked ~ .thumb{transform:translateX(calc(var(--w) - var(--h)));background:var(--c-600)}`;
+}
+
+/* Color variables for snippets */
+function colorVariables(colorKey) {
+  const map = {
+    primary:`--c-500:#1f6feb;--c-600:#1158c7;`,
+    green:`--c-500:#2ea043;--c-600:#238636;`,
+    red:`--c-500:#ef4444;--c-600:#dc2626;`,
+    orange:`--c-500:#f97316;--c-600:#ea580c;`,
+    purple:`--c-500:#a855f7;--c-600:#7c3aed;`,
+    pink:`--c-500:#ec4899;--c-600:#db2777;`,
+    teal:`--c-500:#14b8a6;--c-600:#0d9488;`,
+    gradientCombo:`--c-500:#1f6feb;--c-600:#14b8a6;--g-a:#1f6feb;--g-b:#14b8a6;--g-c:#58a6ff;`,
+  };
+  return map[colorKey] || map.primary;
+}
+
+/* Toast */
+function toast(text) {
+  let el = document.querySelector(".toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.className = "toast";
+    document.body.appendChild(el);
+  }
+  el.textContent = text;
+  el.style.opacity = "1";
+  setTimeout(() => (el.style.opacity = "0"), 1200);
+}
+
+/* Escape HTML for code blocks */
+function escapeHtml(str) {
+  return str.replace(/[&<>'"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[c]));
+}
+
+/* Global touch support for smoother mobile "pressed" feedback */
+document.addEventListener("touchstart", (e) => {
+  const btn = e.target.closest(".btn");
+  if (btn) btn.classList.add("active-touch");
+}, { passive: true });
+
+document.addEventListener("touchend", (e) => {
+  const btn = e.target.closest(".btn");
+  if (btn) btn.classList.remove("active-touch");
+}, { passive: true });
+
+/* Keyboard shortcut to copy card snippet when focused */
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "c") {
+    const focused = document.activeElement;
+    const card = focused?.closest?.(".card");
+    if (!card) return;
+    const styleKey = card.dataset.style;
+    const colorKey = card.dataset.color;
+    const snippet = generateSnippet(styleKey, colorKey);
+    navigator.clipboard.writeText(snippet).then(() => toast("Copied card snippet!"));
+  }
+});
